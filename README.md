@@ -4,10 +4,10 @@
 
 **Curated, QuickJS-compatible plugin repository for Nuvio Mobile, Desktop & TV**
 
-[![Providers](https://img.shields.io/badge/Providers-35%20Active-10b981?style=for-the-badge)](manifest.json)
+[![Providers](https://img.shields.io/badge/Providers-49%20Active-10b981?style=for-the-badge)](manifest.json)
 [![Runtime](https://img.shields.io/badge/Runtime-Nuvio%20QuickJS-3b82f6?style=for-the-badge)](REPORT.md)
 [![Zero Backend](https://img.shields.io/badge/Debrid%20%2F%20Docker-Not%20Required-8b5cf6?style=for-the-badge)](#quick-install)
-[![Languages](https://img.shields.io/badge/Languages-EN%20%E2%80%A2%20HI%20%E2%80%A2%20Regional-f59e0b?style=for-the-badge)](#provider-lineup-35-active)
+[![Languages](https://img.shields.io/badge/Languages-EN%20%E2%80%A2%20HI%20%E2%80%A2%20Regional-f59e0b?style=for-the-badge)](#provider-lineup-49-active)
 
 *Dead domains pruned · Duplicates removed · Ordered for Nuvio's 10-slot concurrency (`Semaphore(10)`)*
 
@@ -40,62 +40,76 @@
 
 ---
 
-## Provider Lineup (`35` Active)
+## Provider Lineup (`49` Active)
 
-### Tier 1 — Fast Live-Verified EN / HI / TV Powerhouses (`#1–#12`)
+### Tier 1 — Fast Live-Verified EN / HI / 4K / TV Powerhouses (`#1–#12`)
 *These grab Nuvio's first `Semaphore(10)` concurrency slots immediately on every search.*
 
 | # | ID | Provider | Version | Types | Languages |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| 1 | `4khdhub` | **4KHDHub** | `v1.0.2` | `movie`, `tv` | `en` *(+ multi-audio)* |
-| 2 | `bingr` | **Bingr Multi-Source** | `v1.6.1` | `movie`, `tv` | `en`, `ja`, `hi`, `multi` |
-| 3 | `vidlink` | **Vidlink** | `v1.0.1` | `movie`, `tv` | `en` |
-| 4 | `net77` | **NetMirror (Net77)** | `v1.6.1` | `movie`, `tv` | `en`, `hi`, `ta`, `te`, `multi` |
-| 5 | `dahmermovies` | **Dahmermovies** | `v1.0.0` | `movie`, `tv` | `en` |
-| 6 | `movy` | **Movy** | `v1.0.4` | `movie`, `tv` | `en` |
-| 7 | `hdhub4u` | **HDHub4u** | `v1.1.0` | `movie`, `tv` | `en`, `hi` |
-| 8 | `uhdmovies` | **UHDMovies** | `v1.2.1` | `movie`, `tv` | `en` |
-| 9 | `castle` | **Castle VIP Streams** | `v1.6.2` | `movie`, `tv` | `hi`, `en`, `ta`, `te` |
-| 10 | `redflix` | **RedFlix** | `v1.0.1` | `movie`, `tv` | `en` |
-| 11 | `movieblast` | **MovieBlast** | `v1.0.0` | `movie`, `tv` | `te`, `hi`, `en` |
-| 12 | `7movies` | **7Movies** | `v1.0.6` | `movie`, `tv` | `en` |
+| 1 | `cno` | **CNO** | `v1.3.0` | `movie`, `tv` | `en` *(up to 2160p)* |
+| 2 | `vidrock` | **VidRock** | `v1.1.0` | `movie`, `tv` | `en` *(1080p)* |
+| 3 | `a111477` | **111477 UHD** | `v0.2.0` | `movie`, `tv` | `en` *(2160p Remux MKV)* |
+| 4 | `bingr` | **Bingr Multi-Source** | `v1.6.1` | `movie`, `tv` | `en`, `ja`, `hi`, `multi` |
+| 5 | `vidlink` | **Vidlink** | `v1.0.1` | `movie`, `tv` | `en` |
+| 6 | `net77` | **NetMirror (Net77)** | `v1.6.1` | `movie`, `tv` | `en`, `hi`, `ta`, `te`, `multi` |
+| 7 | `movy` | **Movy** | `v1.0.4` | `movie`, `tv` | `en` |
+| 8 | `castle` | **Castle VIP Streams** | `v1.6.2` | `movie`, `tv` | `hi`, `en`, `ta`, `te` |
+| 9 | `streamflix` | **StreamFlix** | `v1.0.17` | `movie`, `tv` | `en` *(MKV)* |
+| 10 | `cinebros` | **Cinebros** | `v1.1.0` | `movie`, `tv` | `en` *(up to 2160p)* |
+| 11 | `catflix` | **Catflix** | `v0.2.0` | `movie`, `tv` | `en` *(up to 2160p)* |
+| 12 | `einthusan` | **Einthusan (Direct)** | `v1.0.3` | `movie` | `hi`, `ta`, `te`, `ml`, `kn` |
 
 <details>
-<summary><strong>Tier 2 — Additional Verified &amp; Hindi/EN Auto-Domain Providers (#13–#22)</strong></summary>
+<summary><strong>Tier 2 — Verified Multi-Source, 4K MKV &amp; Hindi/EN Providers (#13–#34)</strong></summary>
 
 | # | ID | Provider | Version | Types | Languages |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| 13 | `cinejoy` | **CineJoy** | `v1.0.9` | `movie`, `tv` | `en`, `hi` |
-| 14 | `moviesmod` | **Moviesmod** | `v1.0.0` | `movie`, `tv` | `en` |
-| 15 | `moviesdrive` | **MoviesDrive** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi` |
-| 16 | `vegamovies` | **VegaMovies** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi` |
-| 17 | `hindmovie` | **HindMovie** | `v1.0.0` | `movie`, `tv`, `series` | `en`, `hi` |
-| 18 | `movieshunt` | **MoviesHunt** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi`, `ta`, `te` |
-| 19 | `zinkmovies` | **ZinkMovies** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi`, `ta`, `te`, `bn` |
-| 20 | `xdmovies` | **XDmovies** | `v1.0.0` | `movie`, `tv` | `en`, `hi` |
-| 21 | `movies4u` | **Movies4u** | `v1.0.1` | `movie` | `en`, `ta`, `hi` |
-| 22 | `playimdb` | **PlayIMDb** | `v1.0.0` | `movie`, `tv`, `series` | `en` |
+| 13 | `67movies` | **67Movies** | `v1.0.0` | `movie`, `tv` | `en`, `hi`, `ta`, `te`, `multi` |
+| 14 | `cinejoy` | **CineJoy** | `v1.6.0` | `movie`, `tv` | `en`, `hi` |
+| 15 | `arrowtv` | **ArrowTV** | `v0.2.0` | `movie`, `tv` | `en`, `hi` *(up to 2160p)* |
+| 16 | `cineruv` | **CineRuv** | `v1.1.0` | `movie`, `tv` | `en` |
+| 17 | `lemovie` | **LeMovie** | `v0.2.0` | `movie`, `tv` | `en` *(15+ subtitle tracks)* |
+| 18 | `showbox` | **ShowBox (Direct)** | `v1.1.6` | `movie`, `tv` | `en` |
+| 19 | `hdhub4u` | **HDHub4u** | `v1.1.0` | `movie`, `tv` | `en`, `hi` |
+| 20 | `7movies` | **7Movies** | `v1.0.6` | `movie`, `tv` | `en` |
+| 21 | `4khdhub` | **4KHDHub** | `v1.0.2` | `movie`, `tv` | `en` *(+ multi-audio)* |
+| 22 | `uhdmovies` | **UHDMovies** | `v1.2.1` | `movie`, `tv` | `en` |
+| 23 | `dahmermovies` | **Dahmermovies** | `v1.0.0` | `movie`, `tv` | `en` |
+| 24 | `redflix` | **RedFlix** | `v1.0.1` | `movie`, `tv` | `en` |
+| 25 | `movieblast` | **MovieBlast** | `v1.0.0` | `movie`, `tv` | `te`, `hi`, `en` |
+| 26 | `moviesmod` | **Moviesmod** | `v1.0.0` | `movie`, `tv` | `en` |
+| 27 | `moviesdrive` | **MoviesDrive** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi` |
+| 28 | `vegamovies` | **VegaMovies** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi` |
+| 29 | `hindmovie` | **HindMovie** | `v1.0.0` | `movie`, `tv`, `series` | `en`, `hi` |
+| 30 | `movieshunt` | **MoviesHunt** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi`, `ta`, `te` |
+| 31 | `zinkmovies` | **ZinkMovies** | `v1.0.1` | `movie`, `tv`, `series` | `en`, `hi`, `ta`, `te`, `bn` |
+| 32 | `xdmovies` | **XDmovies** | `v1.0.0` | `movie`, `tv` | `en`, `hi` |
+| 33 | `movies4u` | **Movies4u** | `v1.0.1` | `movie` | `en`, `ta`, `hi` |
+| 34 | `playimdb` | **PlayIMDb** | `v1.0.0` | `movie`, `tv`, `series` | `en` |
 
 </details>
 
 <details>
-<summary><strong>Tier 3 — Asian Drama, Anime, Regional &amp; Niche (#23–#35)</strong></summary>
+<summary><strong>Tier 3 — Anime, Asian Drama, Regional &amp; Niche (#35–#49)</strong></summary>
 
 | # | ID | Provider | Version | Types | Languages |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| 23 | `kisskh` | **Kisskh** | `v1.0.1` | `movie`, `tv` | `en`, `id` |
-| 24 | `biavox` | **BiaVox** | `v1.0.0` | `movie` | `en`, `fr` |
-| 25 | `toonhub` | **ToonHub** *(QuickJS `atob` patched)* | `v1.0.0` | `movie`, `tv` | `hi`, `en` |
-| 26 | `animelok` | **Animelok** | `v1.0.0` | `tv`, `movie` | `hi`, `ta`, `te`, `ml`, `en`, `ja` |
-| 27 | `reanime` | **Reanime** | `v1.0.0` | `movie`, `tv` | `en` |
-| 28 | `animetsu` | **Animetsu** | `v1.0.0` | `movie`, `tv` | `en`, `ja` |
-| 29 | `anikototv` | **AnikotoTV** | `v1.0.5` | `movie`, `tv` | `en`, `ja` |
-| 30 | `tamilblasters` | **Tamilblasters** | `v1.0.1` | `movie`, `tv` | `ta`, `en` |
-| 31 | `isaidub` | **Isaidub** | `v1.0.0` | `movie`, `tv` | `ta`, `en` |
-| 32 | `tamilian` | **Tamilian** | `v1.0.0` | `movie` | `ta`, `en` |
-| 33 | `moviesda` | **Moviesda** | `v1.0.0` | `movie` | `ta`, `en` |
-| 34 | `cinevibe` | **Cinevibe** | `v1.0.0` | `movie`, `tv` | `en` |
-| 35 | `hdfilme` | **HDFilme** | `v1.0.0` | `movie`, `tv`, `series` | `de` |
+| 35 | `anipm` | **Ani.Pm** | `v1.1.0` | `tv`, `movie` | `en`, `ja`, `multi` |
+| 36 | `animesalt` | **AnimeSalt** | `v1.1.0` | `tv`, `movie` | `hi`, `en`, `ja` |
+| 37 | `kisskh` | **Kisskh** | `v1.0.1` | `movie`, `tv` | `en`, `id` |
+| 38 | `biavox` | **BiaVox** | `v1.0.0` | `movie` | `en`, `fr` |
+| 39 | `toonhub` | **ToonHub** *(QuickJS `atob` patched)* | `v1.0.0` | `movie`, `tv` | `hi`, `en` |
+| 40 | `animelok` | **Animelok** | `v1.0.0` | `tv`, `movie` | `hi`, `ta`, `te`, `ml`, `en`, `ja` |
+| 41 | `reanime` | **Reanime** | `v1.0.0` | `movie`, `tv` | `en` |
+| 42 | `animetsu` | **Animetsu** | `v1.0.0` | `movie`, `tv` | `en`, `ja` |
+| 43 | `anikototv` | **AnikotoTV** | `v1.0.5` | `movie`, `tv` | `en`, `ja` |
+| 44 | `tamilblasters` | **Tamilblasters** | `v1.0.1` | `movie`, `tv` | `ta`, `en` |
+| 45 | `isaidub` | **Isaidub** | `v1.0.0` | `movie`, `tv` | `ta`, `en` |
+| 46 | `tamilian` | **Tamilian** | `v1.0.0` | `movie` | `ta`, `en` |
+| 47 | `moviesda` | **Moviesda** | `v1.0.0` | `movie` | `ta`, `en` |
+| 48 | `cinevibe` | **Cinevibe** | `v1.0.0` | `movie`, `tv` | `en` |
+| 49 | `hdfilme` | **HDFilme** | `v1.0.0` | `movie`, `tv`, `series` | `de` |
 
 </details>
 
