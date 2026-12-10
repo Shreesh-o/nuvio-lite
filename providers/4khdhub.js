@@ -302,7 +302,7 @@ function extractSourceResults($, el) {
         }
       }
     }
-    return null;
+    return { url: null, meta };
   });
 }
 function extractHubCloud(hubCloudUrl, baseMeta) {
@@ -361,6 +361,53 @@ function extractHubCloud(hubCloudUrl, baseMeta) {
     return results;
   });
 }
+function parseHttpLink(href, base) {
+  if (!href || href.startsWith("#"))
+    return null;
+  try {
+    // Nuvio's URL shim needs an explicit scheme for protocol-relative links.
+    const url = new URL(href.startsWith("//") ? new URL(base).protocol + href : href, base);
+    return /^https?:$/.test(url.protocol) ? url : null;
+  } catch (err) {
+    return null;
+  }
+}
+function isHblinksHost(hostname) {
+  return /^(?:www\.)?(?:hblinks\.[a-z]+|hubstream\.dad)$/i.test(hostname);
+}
+function extractHblinks($, item, pageUrl, meta) {
+  return __async(this, null, function* () {
+    const pending = $(item).find("a").map((_, el) => parseHttpLink($(el).attr("href"), pageUrl))
+      .get().filter((url) => url && isHblinksHost(url.hostname));
+    const visited = new Set();
+    const results = [];
+    const maxLinks = 12;
+    for (let i = 0; i < pending.length && visited.size < maxLinks; i++) {
+      const url = pending[i];
+      if (visited.has(url.href))
+        continue;
+      visited.add(url.href);
+      const hostname = url.hostname.toLowerCase();
+      if (/\.(m3u8|mpd|mp4|mkv)$/i.test(url.pathname)) {
+        results.push({ source: "HbLinks Direct", url: url.href, meta });
+      } else if (/^(?:www\.)?hubcloud\.[a-z]+$/.test(hostname)) {
+        results.push(...(yield extractHubCloud(url.href, meta)));
+      } else if (isHblinksHost(hostname) || /^(?:www\.)?hubdrive\.[a-z]+$/.test(hostname)) {
+        const html = yield fetchText(url.href, { headers: { Referer: url.href }, retries: 0 });
+        if (!html)
+          continue;
+        const $mirror = cheerio2.load(html);
+        const selector = isHblinksHost(hostname) ? "h3 a, h5 a, .entry-content a" : "a";
+        $mirror(selector).each((_, el) => {
+          const link = parseHttpLink($mirror(el).attr("href"), url.href);
+          if (link && !visited.has(link.href))
+            pending.push(link);
+        });
+      }
+    }
+    return results;
+  });
+}
 var cheerio3 = require("cheerio-without-node-native");
 function getStreams(tmdbId, type, season, episode) {
   return __async(this, null, function* () {
@@ -401,21 +448,21 @@ function getStreams(tmdbId, type, season, episode) {
     const streamPromises = itemsToProcess.map((item) => __async(this, null, function* () {
       try {
         const sourceResult = yield extractSourceResults($, item);
-        if (sourceResult && sourceResult.url) {
-          console.log(`[4KHDHub] Extracting from HubCloud: ${sourceResult.url}`);
-          const extractedLinks = yield extractHubCloud(sourceResult.url, sourceResult.meta);
-          return extractedLinks.map((link) => ({
-            name: `4KHDHub - ${link.source}${sourceResult.meta.height ? ` ${sourceResult.meta.height}p` : ""}`,
-            title: `${link.meta.title}
-${formatBytes(link.meta.bytes || 0)}`,
-            url: link.url,
-            quality: sourceResult.meta.height ? `${sourceResult.meta.height}p` : void 0,
-            behaviorHints: {
-              bingeGroup: `4khdhub-${link.source}`
-            }
-          }));
+        const { url, meta } = sourceResult;
+        let extractedLinks = url ? yield extractHubCloud(url, meta) : [];
+        if (!extractedLinks.length) {
+          extractedLinks = yield extractHblinks($, item, pageUrl, meta);
         }
-        return [];
+        return extractedLinks.map((link) => ({
+          name: `4KHDHub - ${link.source}${meta.height ? ` ${meta.height}p` : ""}`,
+          title: `${link.meta.title}
+${formatBytes(link.meta.bytes || 0)}`,
+          url: link.url,
+          quality: meta.height ? `${meta.height}p` : void 0,
+          behaviorHints: {
+            bingeGroup: `4khdhub-${link.source}`
+          }
+        }));
       } catch (err) {
         console.log(`[4KHDHub] Item processing error: ${err.message}`);
         return [];

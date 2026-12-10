@@ -4,9 +4,10 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const PROVIDERS_DIR = '/home/shreesh/nuvio-audit/providers';
-const MANIFEST_PATH = '/home/shreesh/nuvio-audit/manifest.json';
+const PROVIDERS_DIR = fileURLToPath(new URL('../providers', import.meta.url));
+const MANIFEST_PATH = fileURLToPath(new URL('../manifest.json', import.meta.url));
 
 function encryptCastlePayload(obj, secKeyB64) {
   const rawKey = Buffer.concat([
@@ -362,6 +363,69 @@ test('redflix: rejects blind candidates[0] fallback on unrelated search results'
   });
   const streams = await getStreams('300147', 'movie', null, null);
   assert.deepEqual(streams, []);
+});
+
+function load4khdhub(movieLinks, extraPages = {}, isSeries = false) {
+  const site = 'https://4khdhub.click';
+  const title = 'Show Alpha';
+  const file = '<span class="file-title">Show Alpha 1080p 1 GB</span>';
+  const page = isSeries
+    ? `<section class="episode-item"><h2 class="episode-title">Show Alpha S01</h2>
+        <article class="episode-download-item">Episode-01 ${file}
+          <a href="https://hblinks.example/wrong-episode">HbLinks</a></article>
+        <article class="episode-download-item">Episode-02 ${file} ${movieLinks}</article></section>`
+    : `<section class="download-item">${file} ${movieLinks}</section>`;
+  const pages = {
+    [`${site}/?s=Show%20Alpha%202025`]: `<a class="movie-card" href="/show-alpha">
+      <span class="movie-card-format">${isSeries ? 'Series' : 'Movies'}</span>
+      <span class="movie-card-meta">2025</span><span class="movie-card-title">${title}</span></a>`,
+    [`${site}/show-alpha`]: page,
+    'https://hubcloud.example/working': "var url = 'https://hubcloud.example/result'",
+    'https://hubcloud.example/result': '<a href="https://media.example/legacy.mkv">Download File</a>',
+    'https://hubcloud.example/broken': '<p>Link expired</p>',
+    ...extraPages,
+  };
+  return loadProviderInSandbox('4khdhub.js', (url) => {
+    if (url.startsWith(`https://api.themoviedb.org/3/${isSeries ? 'tv' : 'movie'}/42?`)) {
+      return { body: isSeries ? { name: title, first_air_date: '2025-01-01' } : { title, release_date: '2025-01-01' } };
+    }
+    if (url.startsWith('https://raw.githubusercontent.com/')) return { body: { '4khdhub': site } };
+    if (Object.hasOwn(pages, url)) return { body: pages[url] };
+    return { status: 404, body: '' };
+  });
+}
+
+test('4khdhub: finds direct media on an HbLinks-only movie page without fetching the media', async () => {
+  const media = 'https://media.example/movie.mkv?fixture=1';
+  const { getStreams, requests } = load4khdhub('<a href="//hblinks.example/movie">HbLinks</a>', {
+    'https://hblinks.example/movie': `<h3><a href="${media}">Video</a></h3>`,
+  });
+  const streams = await getStreams('42', 'movie');
+  assert.deepEqual(streams.map(({ url, quality }) => ({ url, quality })), [{ url: media, quality: '1080p' }]);
+  assert.ok(!requests.some(({ url }) => url === media));
+});
+
+test('4khdhub: keeps working HubCloud results when the same item has HbLinks', async () => {
+  const { getStreams, requests } = load4khdhub(`<a href="https://hblinks.example/broken">HbLinks</a>
+    <a href="https://hubcloud.example/working">HubCloud</a>`);
+  const streams = await getStreams('42', 'movie');
+  assert.deepEqual(streams.map(({ url }) => url), ['https://media.example/legacy.mkv']);
+  assert.ok(!requests.some(({ url }) => url === 'https://hblinks.example/broken'));
+});
+
+test('4khdhub: follows the requested episode through nested HbLinks and HubDrive after HubCloud fails', async () => {
+  const { getStreams, requests } = load4khdhub(`<a href="https://hubcloud.example/broken">HubCloud</a>
+    <a href="https://hblinks.example/episode">HbLinks</a>`, {
+    'https://hblinks.example/episode': '<h3><a href="/nested">Mirror</a></h3>',
+    'https://hblinks.example/nested': `<h3><a href="/episode">Duplicate</a></h3>
+      <h5><a href="https://hubdrive.example/drive">HubDrive</a></h5>`,
+    'https://hubdrive.example/drive': '<a href="//hubcloud.example/working">HubCloud</a>',
+  }, true);
+  const streams = await getStreams('42', 'tv', 1, 2);
+  assert.deepEqual(streams.map(({ url }) => url), ['https://media.example/legacy.mkv']);
+  assert.equal(requests.filter(({ url }) => url === 'https://hblinks.example/episode').length, 1);
+  assert.ok(requests.some(({ url }) => url === 'https://hubcloud.example/broken'));
+  assert.ok(!requests.some(({ url }) => url === 'https://hblinks.example/wrong-episode'));
 });
 
 test('manifest.json puts exact-ID providers (bingr, vidlink) before keyword-search castle', () => {

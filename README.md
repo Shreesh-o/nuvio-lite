@@ -47,7 +47,7 @@
 
 | # | ID | Provider | Version | Types | Languages |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| 1 | `4khdhub` | **4KHDHub** | `v1.0.2` | `movie`, `tv` | `en` *(+ multi-audio)* |
+| 1 | `4khdhub` | **4KHDHub** | `v1.0.3` | `movie`, `tv` | `en` *(+ multi-audio)* |
 | 2 | `bingr` | **Bingr Multi-Source** | `v1.6.1` | `movie`, `tv` | `en`, `ja`, `hi`, `multi` |
 | 3 | `vidlink` | **Vidlink** | `v1.0.1` | `movie`, `tv` | `en` |
 | 4 | `net77` | **NetMirror (Net77)** | `v1.6.1` | `movie`, `tv` | `en`, `hi`, `ta`, `te`, `multi` |
