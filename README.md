@@ -47,7 +47,7 @@
 
 | # | ID | Provider | Version | Types | Languages |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| 1 | `4khdhub` | **4KHDHub** | `v1.0.2` | `movie`, `tv` | `en` *(+ multi-audio)* |
+| 1 | `4khdhub` | **4KHDHub** | `v1.0.3` | `movie`, `tv` | `en` *(+ multi-audio)* |
 | 2 | `bingr` | **Bingr Multi-Source** | `v1.6.1` | `movie`, `tv` | `en`, `ja`, `hi`, `multi` |
 | 3 | `vidlink` | **Vidlink** | `v1.0.1` | `movie`, `tv` | `en` |
 | 4 | `net77` | **NetMirror (Net77)** | `v1.6.1` | `movie`, `tv` | `en`, `hi`, `ta`, `te`, `multi` |
@@ -134,6 +134,14 @@
   ```
 
 </details>
+
+---
+
+## Upstream Sources
+
+- [All-in-One-Nuvio](https://github.com/NuvioPlugin/All-in-One-Nuvio) and the [upstream 4KHDHub 1.0.3 commit](https://github.com/NuvioPlugin/All-in-One-Nuvio/commit/3f09a6ff4360498895e622877af7a32212f75038)
+- [Nuvio Plugins Library](https://nuvioplugins.com/)
+- [Nuvio Plugin Library](https://nuvioplugin.com/)
 
 ---
 
